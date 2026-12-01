@@ -173,7 +173,16 @@
         "creditCardHint": "點擊後將前往 Stripe 安全付款頁面。",
         "stripeCustom": "自訂金額",
         "stripeSingle": "單人 CAD$150",
-        "stripeCouple": "情侶 CAD$200"
+        "stripeCouple": "情侶 CAD$200",
+        "stripeSaveCard": "同意保存信用卡，諮詢後扣款",
+        "stripeSaveCardNote": "現在不扣款。諮詢結束後由我們按約定金額扣款。",
+        "stripeSaveCardConsent": "我同意 MindSpring Wellness 在每次諮詢結束後，按約定金額從這張信用卡扣款。若於 24 小時內改期或取消，將收取一次諮詢費用。本次只保存信用卡，不會扣款。",
+        "stripeSaveCardContinue": "前往 Stripe 保存信用卡",
+        "stripeSaveCardBack": "返回",
+        "stripeSaveCardWorking": "正在打開 Stripe…",
+        "stripeSaveCardError": "暫時無法打開保存信用卡頁面，請稍後再試。",
+        "stripeSaveCardSuccess": "信用卡已保存，這次沒有扣款。諮詢結束後我們會按約定金額扣款。",
+        "stripeSaveCardCancel": "已取消，信用卡沒有保存。"
     },
     "privacy": {
         "title": "隱私與保密",

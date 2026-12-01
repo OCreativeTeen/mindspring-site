@@ -13,14 +13,22 @@ import {
   sectionIcons,
   youtubeFeaturedCopy,
 } from "@/site-config";
+import { finalizeSavedCard } from "@/lib/stripe-setup";
+
+function firstQueryValue(value: string | string[] | undefined) {
+  return Array.isArray(value) ? value[0] : value;
+}
 
 export default async function Home({
   params,
+  searchParams,
 }: {
   params: Promise<{ locale: string }>;
+  searchParams: Promise<{ card_setup?: string | string[]; session_id?: string | string[] }>;
 }) {
   const { locale } = await params;
   const localeTyped = locale as Locale;
+  const query = await searchParams;
   const t = await getDictionary(localeTyped);
 
   const header = t.header as Record<string, string>;
@@ -65,6 +73,22 @@ export default async function Home({
     workStyle: { label: string; text: string };
   };
   const booking = t.booking as Record<string, string | string[]>;
+  const cardSetup = firstQueryValue(query.card_setup);
+  const sessionId = firstQueryValue(query.session_id);
+  let cardSetupNotice: string | null = null;
+  if (cardSetup === "cancel") {
+    cardSetupNotice = booking.stripeSaveCardCancel as string;
+  } else if (cardSetup === "success" && sessionId) {
+    try {
+      const result = await finalizeSavedCard(sessionId);
+      cardSetupNotice =
+        result === "saved"
+          ? (booking.stripeSaveCardSuccess as string)
+          : (booking.stripeSaveCardError as string);
+    } catch {
+      cardSetupNotice = booking.stripeSaveCardError as string;
+    }
+  }
   const privacy = t.privacy as { title: string; items: string[] };
   const faq = t.faq as { title: string; items: { q: string; a: string }[] };
   const footer = t.footer as Record<string, string>;
@@ -419,6 +443,7 @@ export default async function Home({
                 }}
               />
               <CreditCardPaymentButton
+                locale={localeTyped}
                 labels={{
                   creditCard: booking.creditCard as string,
                   creditCardTitle: booking.creditCardTitle as string,
@@ -426,9 +451,21 @@ export default async function Home({
                   stripeCustom: booking.stripeCustom as string,
                   stripeSingle: booking.stripeSingle as string,
                   stripeCouple: booking.stripeCouple as string,
+                  stripeSaveCard: booking.stripeSaveCard as string,
+                  stripeSaveCardNote: booking.stripeSaveCardNote as string,
+                  stripeSaveCardConsent: booking.stripeSaveCardConsent as string,
+                  stripeSaveCardContinue: booking.stripeSaveCardContinue as string,
+                  stripeSaveCardBack: booking.stripeSaveCardBack as string,
+                  stripeSaveCardWorking: booking.stripeSaveCardWorking as string,
+                  stripeSaveCardError: booking.stripeSaveCardError as string,
                 }}
               />
             </div>
+            {cardSetupNotice && (
+              <p className="mt-4 rounded-xl border border-[var(--border)] bg-[var(--accent-soft)]/40 px-4 py-3 text-sm leading-6">
+                {cardSetupNotice}
+              </p>
+            )}
           </div>
         </section>
 

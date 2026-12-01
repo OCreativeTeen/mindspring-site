@@ -157,7 +157,16 @@
     "creditCardHint": "You will be redirected to Stripe secure checkout.",
     "stripeCustom": "Custom amount",
     "stripeSingle": "Individual CAD$150",
-    "stripeCouple": "Couples CAD$200"
+    "stripeCouple": "Couples CAD$200",
+    "stripeSaveCard": "Save card, charge after the session",
+    "stripeSaveCardNote": "Nothing is charged now. We charge the agreed fee after the session.",
+    "stripeSaveCardConsent": "I authorize MindSpring Wellness to charge this card for the agreed fee after each completed session, and one session fee if I cancel or reschedule within 24 hours. Nothing is charged now.",
+    "stripeSaveCardContinue": "Continue to Stripe to save card",
+    "stripeSaveCardBack": "Back",
+    "stripeSaveCardWorking": "Opening Stripe…",
+    "stripeSaveCardError": "The save-card page could not be opened. Please try again later.",
+    "stripeSaveCardSuccess": "Your card is saved and nothing was charged. We will charge the agreed fee after the session.",
+    "stripeSaveCardCancel": "Cancelled. Your card was not saved."
   },
   "privacy": {
     "title": "Privacy & Confidentiality",
