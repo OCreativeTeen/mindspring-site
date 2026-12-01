@@ -2,9 +2,9 @@ import { defaultLocale, locales, type Locale } from "@/i18n/config";
 
 const consentMessage: Record<Locale, string> = {
   "zh-TW":
-    "我同意 MindSpring Wellness 在每次諮詢結束後，按約定金額從這張信用卡扣款。若於 24 小時內改期或取消，將收取一次諮詢費用。本次只保存信用卡，不會扣款。",
-  zh: "我同意 MindSpring Wellness 在每次咨询结束后，按约定金额从这张信用卡扣款。若在 24 小时内改期或取消，将收取一次咨询费用。本次只保存信用卡，不会扣款。",
-  en: "I authorize MindSpring Wellness to charge this card for the agreed fee after each completed session, and one session fee if I cancel or reschedule within 24 hours. Nothing is charged now.",
+    "我同意 MindSpring Wellness 在每次諮詢結束後，按約定金額從這張信用卡扣款。本次只保存信用卡，不會扣款。",
+  zh: "我同意 MindSpring Wellness 在每次咨询结束后，按约定金额从这张信用卡扣款。本次只保存信用卡，不会扣款。",
+  en: "I authorize MindSpring Wellness to charge this card for the agreed fee after each completed session. Nothing is charged now.",
 };
 
 export function isLocale(value: string): value is Locale {
@@ -62,10 +62,10 @@ export async function createSaveCardSession(options: { locale: Locale; origin: s
     success_url: `${options.origin}/${locale}?card_setup=success&session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${options.origin}/${locale}?card_setup=cancel`,
     "custom_text[submit][message]": consentMessage[locale],
-    "metadata[consent]": "charge_after_each_session_and_late_cancel",
+    "metadata[consent]": "charge_after_each_session",
     "metadata[business]": "mindspring",
     "setup_intent_data[description]": "MindSpring Wellness — save card for session fees",
-    "setup_intent_data[metadata][consent]": "charge_after_each_session_and_late_cancel",
+    "setup_intent_data[metadata][consent]": "charge_after_each_session",
   });
   const url = session.url;
   if (typeof url !== "string" || !url.startsWith("https://checkout.stripe.com/")) {
@@ -111,7 +111,7 @@ export async function finalizeSavedCard(sessionId: string): Promise<"saved" | "i
     const created = await stripeFetch("/customers", "POST", {
       email,
       ...(name ? { name } : {}),
-      "metadata[consent]": "charge_after_each_session_and_late_cancel",
+      "metadata[consent]": "charge_after_each_session",
       "metadata[business]": "mindspring",
     });
     customerId = idOf(created);
@@ -128,7 +128,7 @@ export async function finalizeSavedCard(sessionId: string): Promise<"saved" | "i
   }
   await stripeFetch(`/customers/${customerId}`, "POST", {
     "invoice_settings[default_payment_method]": paymentMethodId,
-    "metadata[consent]": "charge_after_each_session_and_late_cancel",
+    "metadata[consent]": "charge_after_each_session",
   });
   return "saved";
 }
