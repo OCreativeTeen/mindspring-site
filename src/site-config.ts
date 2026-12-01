@@ -49,28 +49,16 @@ export const siteConfig = {
 /** Stripe 付款連結（與預約區塊「信用卡付款」彈窗對應） */
 export const stripePaymentOptions = [
   {
+    id: "custom",
+    url: "https://buy.stripe.com/7sY4gs2If1WicG3gx9dEs08",
+  },
+  {
     id: "single",
     url: "https://buy.stripe.com/9B6bIU1Eb7gC49xdkXdEs03",
   },
   {
     id: "couple",
     url: "https://buy.stripe.com/aFa9AMbeLcAWfSfep1dEs00",
-  },
-  {
-    id: "course",
-    url: "https://buy.stripe.com/cNibIU82z58ucG33KndEs07",
-  },
-  {
-    id: "other100",
-    url: "https://buy.stripe.com/aFa28kciP0SeeOb94HdEs05",
-  },
-  {
-    id: "other180",
-    url: "https://buy.stripe.com/3cI5kw96DbwS49x1CfdEs02",
-  },
-  {
-    id: "other250",
-    url: "https://buy.stripe.com/eVqaEQaaHcAW6hFa8LdEs04",
   },
 ] as const;
 

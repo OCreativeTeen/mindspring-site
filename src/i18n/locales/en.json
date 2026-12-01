@@ -155,12 +155,9 @@
     "creditCard": "Credit card payment",
     "creditCardTitle": "Choose an amount",
     "creditCardHint": "You will be redirected to Stripe secure checkout.",
+    "stripeCustom": "Custom amount",
     "stripeSingle": "Individual CAD$150",
-    "stripeCouple": "Couples CAD$200",
-    "stripeCourse": "Full course CAD$1500",
-    "stripeOther100": "Other (CAD$100)",
-    "stripeOther180": "Other (CAD$180)",
-    "stripeOther250": "Other (CAD$250)"
+    "stripeCouple": "Couples CAD$200"
   },
   "privacy": {
     "title": "Privacy & Confidentiality",

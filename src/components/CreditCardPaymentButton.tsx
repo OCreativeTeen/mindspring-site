@@ -8,24 +8,18 @@ type Labels = {
   creditCard: string;
   creditCardTitle: string;
   creditCardHint: string;
+  stripeCustom: string;
   stripeSingle: string;
   stripeCouple: string;
-  stripeCourse: string;
-  stripeOther100: string;
-  stripeOther180: string;
-  stripeOther250: string;
 };
 
 const labelKeyById: Record<
   (typeof stripePaymentOptions)[number]["id"],
   keyof Labels
 > = {
+  custom: "stripeCustom",
   single: "stripeSingle",
   couple: "stripeCouple",
-  course: "stripeCourse",
-  other100: "stripeOther100",
-  other180: "stripeOther180",
-  other250: "stripeOther250",
 };
 
 export default function CreditCardPaymentButton({ labels }: { labels: Labels }) {
