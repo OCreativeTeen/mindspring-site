@@ -9,6 +9,11 @@ export function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
+  // 靜態遊戲（public/games）不走語系重定向
+  if (pathname === "/games" || pathname.startsWith("/games/")) {
+    return NextResponse.next();
+  }
+
   // 根路径重定向到中文
   if (pathname === "/") {
     return NextResponse.redirect(new URL(`/${defaultLocale}`, request.url));
@@ -25,5 +30,5 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next|api|favicon\\.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)"],
+  matcher: ["/((?!_next|api|games|favicon\\.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)"],
 };

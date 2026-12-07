@@ -11,21 +11,57 @@ import type { Locale } from "@/i18n/config";
  */
 export const youtubeFeaturedCopy: Record<
   Locale,
-  { channelTitle: string; outboundCta: string }
+  { tab: string; channelTitle: string; outboundCta: string }
 > = {
   en: {
+    tab: "Melody",
     channelTitle: "MindSpringMelody",
     outboundCta: "Subscribe",
   },
   zh: {
+    tab: "心源旋律",
     channelTitle: "MindSpringMelody · 心源旋律",
     outboundCta: "订阅",
   },
   "zh-TW": {
+    tab: "心源旋律",
     channelTitle: "MindSpringMelody · 心源旋律",
     outboundCta: "訂閱",
   },
 };
+
+/**
+ * 首頁「心晴一刻」頁籤：一小段輕鬆遊戲，和心源的休息、照顧心情連在一起。
+ * 遊戲本體在 `public/games/smurf-monopoly/`。
+ */
+export const joyBreakCopy: Record<
+  Locale,
+  { tab: string; title: string; desc: string; play: string; back: string }
+> = {
+  en: {
+    tab: "Joy Break",
+    title: "Joy Break",
+    desc: "A short pause for your mood. Pick a Smurf, roll the dice, and wander the village for a little while.",
+    play: "Play now",
+    back: "Back to site",
+  },
+  zh: {
+    tab: "心晴一刻",
+    title: "心晴一刻",
+    desc: "忙的时候，也留一小段空白给心情。选一位蓝精灵，在村庄里掷骰走走，轻松玩一会儿。",
+    play: "开始玩",
+    back: "回到网站",
+  },
+  "zh-TW": {
+    tab: "心晴一刻",
+    title: "心晴一刻",
+    desc: "忙的時候，也留一小段空白給心情。選一位藍精靈，在村莊裡擲骰走走，輕鬆玩一會兒。",
+    play: "開始玩",
+    back: "回到網站",
+  },
+};
+
+export const JOY_BREAK_GAME_URL = "/games/smurf-monopoly/index.html";
 
 export const siteConfig = {
   /** 是否顯示 YouTube 頻道區塊（首頁 hero 下方） */

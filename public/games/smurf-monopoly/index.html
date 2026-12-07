@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>蓝精灵3D大富翁 · Smurfs 3D Monopoly</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.169.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- 3D Canvas Container -->
+  <div id="canvas-container"></div>
+
+  <!-- Floating 3D-projected popups (+50 🍄, -40 🍄, etc.) -->
+  <div id="floating-layer"></div>
+
+  <!-- Top HUD Bar -->
+  <header id="top-bar" class="glass-panel hidden">
+    <div class="brand">
+      <span class="brand-icon">🍄</span>
+      <div>
+        <h1>蓝精灵3D大富翁</h1>
+        <p class="subtitle">Smurfs Village Monopoly</p>
+      </div>
+    </div>
+    <div class="top-stats">
+      <div class="stat-pill">
+        <span class="label">回合</span>
+        <span id="round-num" class="value">1</span>
+      </div>
+      <div class="stat-pill">
+        <span class="label">胜利目标</span>
+        <span id="goal-num" class="value">600 🍄</span>
+      </div>
+    </div>
+    <div class="top-controls">
+      <button id="btn-sky-mode" class="icon-btn" title="切换昼夜时间 (自动/白天/黄昏/夜晚)">⏱️ 日间</button>
+      <button id="btn-cam-overview" class="icon-btn" title="全景视角">🗺️ 全景</button>
+      <button id="btn-cam-follow" class="icon-btn active" title="跟随当前蓝精灵">🎥 跟随</button>
+      <button id="btn-sound" class="icon-btn" title="音效开关">🔊</button>
+      <button id="btn-restart" class="icon-btn danger" title="重新开始">↻</button>
+    </div>
+  </header>
+
+  <!-- Left Player Roster Panel -->
+  <aside id="players-panel" class="hidden"></aside>
+
+  <!-- Right Event Log Panel -->
+  <aside id="log-panel" class="glass-panel hidden">
+    <div class="panel-header">
+      <span>📜 村庄动态</span>
+      <button id="btn-toggle-log" class="mini-btn" title="收起/展开">−</button>
+    </div>
+    <div id="log-list"></div>
+  </aside>
+
+  <!-- Bottom Action Bar -->
+  <footer id="action-bar" class="hidden">
+    <div id="turn-banner" class="glass-panel">
+      <span id="turn-avatar">🧢</span>
+      <span id="turn-text">轮到蓝爸爸行动！</span>
+    </div>
+    <div class="action-buttons">
+      <button id="btn-roll" class="primary-btn">
+        <span class="dice-icon">🎲</span>
+        <span>掷骰子前进</span>
+      </button>
+    </div>
+    <div class="controls-hint">
+      🖱️ 鼠标拖动旋转/缩放 · 📱 手机单指旋转/双指缩放
+    </div>
+  </footer>
+
+  <!-- Start / Character Select Overlay -->
+  <div id="start-overlay" class="overlay">
+    <div class="modal-card start-card">
+      <div class="hero-badge">🍄 3D 魔法蓝精灵村大冒险</div>
+      <h1 class="hero-title">蓝精灵 3D 大富翁</h1>
+      <p class="hero-desc">
+        选择你的蓝精灵伙伴，在 3D 魔法村庄中掷骰子跳跃前进！采摘珍稀蘑菇、建造升级蘑菇屋，小心格格巫和阿兹猫的偷袭！
+      </p>
+
+      <div class="setup-section">
+        <h3>1. 选择你的角色 (蓝精灵家族)</h3>
+        <div id="character-grid" class="character-grid"></div>
+      </div>
+
+      <div class="setup-row">
+        <div class="setup-group">
+          <h3>2. 参与人数</h3>
+          <div class="segmented" id="player-count-select">
+            <button data-count="2">2 人</button>
+            <button data-count="3">3 人</button>
+            <button data-count="4" class="active">4 人</button>
+          </div>
+        </div>
+        <div class="setup-group">
+          <h3>3. 对战模式</h3>
+          <div class="segmented" id="mode-select">
+            <button data-mode="ai" class="active">🤖 单人 vs 电脑</button>
+            <button data-mode="local">👥 本地多人轮流</button>
+          </div>
+        </div>
+        <div class="setup-group">
+          <h3>4. 胜利目标</h3>
+          <div class="segmented" id="goal-select">
+            <button data-goal="450">快速 450🍄</button>
+            <button data-goal="600" class="active">标准 600🍄</button>
+            <button data-goal="900">长局 900🍄</button>
+          </div>
+        </div>
+      </div>
+
+      <button id="btn-start-game" class="primary-btn launch-btn">
+        ✨ 进入蓝精灵村开始游戏
+      </button>
+    </div>
+  </div>
+
+  <!-- Interactive Event / Decision Modal -->
+  <div id="event-overlay" class="overlay hidden">
+    <div class="modal-card event-card" id="event-card">
+      <div class="event-icon" id="event-icon">🍄</div>
+      <h2 id="event-title">标题</h2>
+      <p id="event-desc">描述内容</p>
+      <div id="event-extra" class="event-extra hidden"></div>
+      <div id="event-actions" class="event-actions"></div>
+    </div>
+  </div>
+
+  <!-- Tile Hover Tooltip -->
+  <div id="tile-tooltip" class="tooltip hidden"></div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
